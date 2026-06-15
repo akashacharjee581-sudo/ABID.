@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>AKASH MODZ</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --p:#a855f7;--pb:rgba(168,85,247,0.18);--pd:rgba(168,85,247,0.32);
+  --r:#ef4444;--g:#22c55e;--v:#c084fc;
+  --bg:#03010a;--card:rgba(8,3,22,0.92);--deep:rgba(2,1,10,0.88);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;background:var(--bg);color:#fff;font-family:'Orbitron',sans-serif;overflow:hidden}
+.view{position:fixed;inset:0;display:flex;flex-direction:column;transition:transform .4s cubic-bezier(.4,0,.2,1)}
+#bv{transform:translateX(0);z-index:2;background:var(--bg)}
+#gv{transform:translateX(100%);z-index:2;background:#000}
+/* NAV */
+.nav{display:flex;align-items:center;justify-content:space-between;padding:9px 13px;flex-shrink:0;background:rgba(8,2,20,.97);border-bottom:1px solid var(--pd)}
+.logo{font-size:11px;font-weight:900;color:var(--p);letter-spacing:2px;display:flex;align-items:center;gap:6px;text-shadow:0 0 18px rgba(168,85,247,.55)}
+.logo-sub{font-size:6px;color:rgba(168,85,247,.45);letter-spacing:3px;font-family:'Rajdhani',sans-serif;font-weight:500}
+.sdot{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e;animation:lp 1.2s ease-in-out infinite;flex-shrink:0}
+@keyframes lp{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.28;transform:scale(.48)}}
+.nbtn{display:flex;align-items:center;gap:5px;background:var(--pb);border:1px solid var(--pd);border-radius:20px;padding:6px 12px;cursor:pointer;font-size:9px;font-weight:700;color:var(--p);letter-spacing:1px}
+.nbtn:active{background:rgba(168,85,247,.32)}
+/* SCROLL */
+.sc{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:9px}
+.sc::-webkit-scrollbar{width:3px}
+.sc::-webkit-scrollbar-thumb{background:var(--pd);border-radius:2px}
+/* TABS */
+.tabs{display:flex;gap:7px}
+.tab{flex:1;padding:10px 0;border:1.5px solid var(--pd);border-radius:10px;background:var(--deep);color:rgba(168,85,247,.38);font-family:'Orbitron',sans-serif;font-size:10px;font-weight:900;letter-spacing:1px;cursor:pointer;transition:all .2s}
+.tab.on{background:rgba(124,58,237,.18);border-color:var(--p);color:var(--p);box-shadow:0 0 16px rgba(124,58,237,.18)}
+/* STATUS */
+.sts{display:flex;align-items:center;justify-content:space-between;background:var(--deep);border:1px solid rgba(34,197,94,.18);border-radius:10px;padding:7px 12px}
+.sts-l{display:flex;align-items:center;gap:6px;font-size:7px;letter-spacing:1px;color:rgba(148,163,184,.55)}
+.sdot2{width:6px;height:6px;border-radius:50%;background:#22c55e;box-shadow:0 0 5px #22c55e;animation:lp 1s ease-in-out infinite}
+.sdot2.e{background:#ef4444;box-shadow:0 0 5px #ef4444}
+.sts-r{font-family:'Rajdhani',sans-serif;font-size:9px;color:rgba(148,163,184,.45);letter-spacing:1px}
+/* PRED CARD */
+.pc{background:var(--card);border:1.5px solid var(--pd);border-radius:16px;padding:13px 14px;position:relative;overflow:hidden}
+.pc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--p),transparent);opacity:.5}
+.cr{position:absolute;width:10px;height:10px;border-color:rgba(168,85,247,.6);border-style:solid}
+.cr.tl{top:6px;left:6px;border-width:2px 0 0 2px;border-radius:2px 0 0 0}
+.cr.tr{top:6px;right:6px;border-width:2px 2px 0 0;border-radius:0 2px 0 0}
+.cr.bl{bottom:6px;left:6px;border-width:0 0 2px 2px;border-radius:0 0 0 2px}
+.cr.br{bottom:6px;right:6px;border-width:0 2px 2px 0;border-radius:0 0 2px 0}
+.ph{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;font-size:7px;letter-spacing:2px;color:rgba(168,85,247,.65)}
+.pn-wrap{display:flex;align-items:center;justify-content:center;gap:14px}
+.pn{font-size:clamp(52px,14vw,70px);font-weight:900;line-height:1;text-align:center;transition:all .5s;animation:gpulse 2.5s ease-in-out infinite;min-width:78px}
+.pn.r{color:var(--r);text-shadow:0 0 32px rgba(239,68,68,.85)}
+.pn.g{color:var(--g);text-shadow:0 0 32px rgba(34,197,94,.85)}
+.pn.v{color:var(--v);text-shadow:0 0 32px rgba(192,132,252,.85)}
+.pn.idle{color:#1a1a30;font-size:20px;padding:14px 0;animation:none}
+.pn.scan{color:#6d28d9;font-size:20px;padding:14px 0;animation:scan .3s linear infinite}
+@keyframes gpulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.42)}}
+@keyframes scan{0%{opacity:1}50%{opacity:.12}100%{opacity:1}}
+.ptags{display:flex;flex-direction:column;gap:5px}
+.ptag{padding:5px 10px;border-radius:8px;font-size:9px;font-weight:900;letter-spacing:1px;opacity:0;transition:opacity .4s;text-align:center;min-width:68px}
+.ptag.on{opacity:1}
+.ptag.red{background:rgba(239,68,68,.11);border:1px solid rgba(239,68,68,.42);color:var(--r)}
+.ptag.green{background:rgba(34,197,94,.11);border:1px solid rgba(34,197,94,.42);color:var(--g)}
+.ptag.violet{background:rgba(192,132,252,.11);border:1px solid rgba(192,132,252,.42);color:var(--v)}
+.ptag.big{background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.35);color:#fbbf24}
+.ptag.small{background:rgba(56,189,248,.07);border:1px solid rgba(56,189,248,.35);color:#38bdf8}
+.pb{display:flex;align-items:center;justify-content:space-between;margin-top:9px;font-size:7px;letter-spacing:1px;color:rgba(148,163,184,.38)}
+.li{display:flex;align-items:center;gap:4px;color:#22c55e}
+.li .d{width:4px;height:4px;border-radius:50%;background:#22c55e;box-shadow:0 0 5px #22c55e;animation:lp 1.2s ease-in-out infinite}
+.em{display:none;text-align:center;font-size:8px;color:rgba(239,68,68,.72);margin-top:5px;letter-spacing:1px}
+/* ALGO PANEL */
+.ap{background:var(--card);border:1px solid var(--pd);border-radius:14px;padding:11px 12px}
+.apt{font-size:8px;letter-spacing:2px;color:rgba(168,85,247,.7);margin-bottom:9px;display:flex;align-items:center;gap:6px}
+.apt::after{content:'';flex:1;height:1px;background:linear-gradient(to right,var(--pd),transparent)}
+/* ALGO GRID */
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:9px}
+.ai{background:var(--deep);border-radius:8px;padding:7px 9px;border:1px solid rgba(255,255,255,.03)}
+.an{font-size:6px;letter-spacing:1px;color:rgba(148,163,184,.4);margin-bottom:3px}
+.av{font-size:10px;font-weight:900;color:var(--p);display:flex;align-items:center;justify-content:space-between}
+.ac{font-size:7px;color:rgba(148,163,184,.38);font-family:'Rajdhani',sans-serif}
+/* CONFIDENCE */
+.cb-wrap{margin-bottom:9px}
+.cb-row{display:flex;justify-content:space-between;font-size:7px;letter-spacing:1px;color:rgba(148,163,184,.42);margin-bottom:4px}
+.cb{height:7px;background:rgba(255,255,255,.05);border-radius:4px;overflow:hidden}
+.cf{height:100%;border-radius:4px;transition:width .9s ease}
+.cf.hi{background:linear-gradient(90deg,#15803d,#22c55e)}
+.cf.mi{background:linear-gradient(90deg,#5b21b6,#a855f7)}
+.cf.lo{background:linear-gradient(90deg,#9a3412,#ef4444)}
+/* STREAK */
+.sl{font-size:6px;letter-spacing:1px;color:rgba(148,163,184,.35);margin-bottom:4px}
+.sr{display:flex;gap:3px;flex-wrap:wrap}
+.sd{width:23px;height:23px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;flex-shrink:0}
+.sd.r{background:rgba(239,68,68,.13);color:var(--r);border:1px solid rgba(239,68,68,.3)}
+.sd.g{background:rgba(34,197,94,.13);color:var(--g);border:1px solid rgba(34,197,94,.3)}
+.sd.v{background:rgba(192,132,252,.13);color:var(--v);border:1px solid rgba(192,132,252,.3)}
+/* FREQ */
+.fg{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:8px}
+.fi{background:var(--deep);border-radius:7px;padding:5px 3px;text-align:center;border:1px solid rgba(255,255,255,.03)}
+.fn{font-size:10px;font-weight:900}
+.fb{height:28px;display:flex;align-items:flex-end;justify-content:center;margin:3px 0}
+.fbi{width:68%;border-radius:2px;transition:height .6s ease;min-height:2px}
+.fc{font-size:6px;color:rgba(148,163,184,.38)}
+/* SIGNAL METER */
+.sm{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:8px}
+.smi{background:var(--deep);border-radius:8px;padding:6px 8px;text-align:center;border:1px solid rgba(255,255,255,.03)}
+.smn{font-size:6px;letter-spacing:1px;color:rgba(148,163,184,.4);margin-bottom:3px}
+.smv{font-size:12px;font-weight:900}
+/* GEN BTN */
+.gb{width:100%;height:54px;display:flex;align-items:center;justify-content:center;gap:9px;background:linear-gradient(135deg,#3b0764,#5b21b6,#7c3aed);border:none;border-radius:12px;cursor:pointer;font-family:'Orbitron',sans-serif;font-size:11px;font-weight:900;color:#fff;letter-spacing:2px;box-shadow:0 0 28px rgba(124,58,237,.4);transition:all .15s;flex-shrink:0}
+.gb:active{transform:translateY(1px)}
+.gb:disabled{opacity:.42;cursor:not-allowed;transform:none}
+.gb.run{animation:gblnk .45s ease-in-out infinite alternate}
+@keyframes gblnk{0%{box-shadow:0 0 10px rgba(124,58,237,.15)}100%{box-shadow:0 0 48px rgba(124,58,237,.98)}}
+/* RES */
+.rb{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.rbt{padding:12px 0;border:none;border-radius:10px;font-family:'Orbitron',sans-serif;font-size:10px;font-weight:900;letter-spacing:1px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;transition:all .15s}
+.rbt:active{transform:scale(.97)}
+.rbt.win{background:linear-gradient(135deg,#064e2a,#16a34a);color:#4ade80;border:1px solid rgba(34,197,94,.4)}
+.rbt.loss{background:linear-gradient(135deg,#7f1d1d,#dc2626);color:#fca5a5;border:1px solid rgba(239,68,68,.4)}
+.rbt:disabled{opacity:.3;cursor:not-allowed}
+/* HIST */
+.hc{background:var(--card);border:1px solid var(--pd);border-radius:14px;padding:11px 12px}
+.ht{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.htl{font-size:7px;font-weight:900;color:rgba(168,85,247,.72);letter-spacing:2px}
+.hcl{font-size:6px;color:rgba(239,68,68,.48);cursor:pointer;letter-spacing:1px}
+.hs{display:flex;gap:5px;margin-bottom:8px}
+.hsi{flex:1;background:var(--deep);border-radius:7px;padding:5px 3px;text-align:center}
+.hsv{font-size:16px;font-weight:900}
+.hsv.w{color:var(--g)}.hsv.l{color:var(--r)}.hsv.t{color:var(--p)}
+.hsl{font-size:6px;color:rgba(148,163,184,.38);letter-spacing:1px;margin-top:1px}
+.hl{display:flex;flex-direction:column;gap:4px;max-height:190px;overflow-y:auto}
+.hl::-webkit-scrollbar{width:2px}
+.hl::-webkit-scrollbar-thumb{background:var(--pd);border-radius:1px}
+.hi2{display:flex;align-items:center;gap:6px;background:var(--deep);border-radius:8px;padding:6px 8px;border:1px solid rgba(255,255,255,.03)}
+.hn2{width:25px;height:25px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;flex-shrink:0}
+.hn2.r{background:rgba(239,68,68,.13);color:var(--r);border:1px solid rgba(239,68,68,.28)}
+.hn2.g{background:rgba(34,197,94,.13);color:var(--g);border:1px solid rgba(34,197,94,.28)}
+.hn2.v{background:rgba(192,132,252,.13);color:var(--v);border:1px solid rgba(192,132,252,.28)}
+.hb{padding:3px 7px;border-radius:20px;font-size:6px;font-weight:900;letter-spacing:1px}
+.hb.win{background:rgba(34,197,94,.1);color:var(--g);border:1px solid rgba(34,197,94,.28)}
+.hb.loss{background:rgba(239,68,68,.1);color:var(--r);border:1px solid rgba(239,68,68,.28)}
+.hb.pending{background:rgba(251,191,36,.07);color:#fbbf24;border:1px solid rgba(251,191,36,.22)}
+.he{text-align:center;color:rgba(148,163,184,.18);font-size:7px;letter-spacing:2px;padding:14px 0}
+/* GAME NAV */
+.gnav{display:flex;align-items:center;justify-content:space-between;padding:9px 13px;flex-shrink:0;background:rgba(8,2,20,.97);border-bottom:1px solid var(--pd)}
+.gt{font-size:12px;font-weight:900;color:var(--p);letter-spacing:2px}
+.rlb{background:var(--pb);border:1px solid var(--pd);border-radius:8px;padding:5px 10px;color:var(--p);font-family:'Orbitron',sans-serif;font-size:10px;cursor:pointer}
+/* OVERLAY */
+.ov{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(4,1,14,.93);backdrop-filter:blur(10px);padding:18px}
+.ov.h{display:none}
+.pop{width:100%;max-width:305px;background:linear-gradient(145deg,rgba(10,3,28,.98),rgba(16,6,42,.98));border:1.5px solid rgba(168,85,247,.52);border-radius:20px;padding:21px 16px 16px;position:relative;box-shadow:0 0 70px rgba(124,58,237,.28);animation:pi .28s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pi{0%{opacity:0;transform:scale(.74)}100%{opacity:1;transform:scale(1)}}
+.pc2{position:absolute;width:11px;height:11px;border-color:rgba(168,85,247,.7);border-style:solid}
+.pc2.tl{top:7px;left:7px;border-width:2px 0 0 2px;border-radius:2px 0 0 0}
+.pc2.tr{top:7px;right:7px;border-width:2px 2px 0 0;border-radius:0 2px 0 0}
+.pc2.bl{bottom:7px;left:7px;border-width:0 0 2px 2px;border-radius:0 0 0 2px}
+.pc2.br{bottom:7px;right:7px;border-width:0 2px 2px 0;border-radius:0 0 2px 0}
+.pi{text-align:center;font-size:30px;margin-bottom:9px}
+.pt{font-size:11px;font-weight:900;letter-spacing:2px;text-align:center;color:var(--p);margin-bottom:3px}
+.ps{font-size:7px;letter-spacing:3px;text-align:center;color:rgba(148,163,184,.48);margin-bottom:11px}
+.pd{height:1px;background:linear-gradient(to right,transparent,rgba(168,85,247,.35),transparent);margin-bottom:11px}
+.pb2{width:100%;padding:11px 0;border:none;border-radius:10px;font-family:'Orbitron',sans-serif;font-size:9px;font-weight:900;letter-spacing:2px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:6px;text-decoration:none}
+.pb2.pu{background:linear-gradient(135deg,#5b21b6,#7c3aed);color:#fff;box-shadow:0 4px 16px rgba(124,58,237,.35)}
+.pb2.te{background:linear-gradient(135deg,#0d9488,#14b8a6);color:#fff}
+.pb2.gh{background:rgba(255,255,255,.04);border:1px solid rgba(148,163,184,.16);color:rgba(148,163,184,.48)}
+.ki{width:100%;padding:11px 14px;background:rgba(2,1,10,.9);border:1.5px solid rgba(168,85,247,.42);border-radius:10px;font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700;color:#fff;letter-spacing:3px;text-align:center;outline:none;transition:all .25s;margin-bottom:8px}
+.ki:focus{border-color:rgba(168,85,247,.82);box-shadow:0 0 14px rgba(124,58,237,.3)}
+.ki.ke{border-color:rgba(239,68,68,.72);animation:sh .4s ease}
+.kem{text-align:center;font-size:7px;letter-spacing:1px;color:rgba(239,68,68,.8);margin-bottom:7px;display:none}
+@keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.jw{background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.22);border-radius:8px;padding:8px 11px;margin-bottom:10px;text-align:center;font-family:'Rajdhani',sans-serif;font-size:11px;color:rgba(252,165,165,.8);line-height:1.5}
+</style>
+</head>
+<body>
+
+<!-- BOT VIEW -->
+<div class="view" id="bv">
+  <div class="nav">
+    <div class="logo">
+      <div class="sdot"></div>
+      <div><div>AKASH MODZ</div><div class="logo-sub">MEGA ENGINE · 35 ALGO</div></div>
+    </div>
+    <div class="nbtn" onclick="goGame()">PLAY <span style="font-size:13px">→</span></div>
+  </div>
+  <div class="sc">
+
+    <div class="tabs">
+      <button class="tab on" id="t30" onclick="switchTab('30')">⚡ 30 SEC</button>
+      <button class="tab" id="t1" onclick="switchTab('1')">🕐 1 MIN</button>
+    </div>
+
+    <div class="sts" id="apiSts">
+      <div class="sts-l"><div class="sdot2" id="apiDot"></div><span id="apiTxt">CONNECTING...</span></div>
+      <div class="sts-r" id="apiPer">PERIOD: —</div>
+    </div>
+
+    <!-- PRED CARD -->
+    <div class="pc">
+      <div class="cr tl"></div><div class="cr tr"></div><div class="cr bl"></div><div class="cr br"></div>
+      <div class="ph">
+        <span>NEXT PERIOD PREDICTION</span>
+        <span id="nPer" style="font-size:10px;font-weight:700;color:#fff;letter-spacing:1px">—</span>
+      </div>
+      <div class="pn-wrap">
+        <div class="pn idle" id="pNum">· · ·</div>
+        <div class="ptags">
+          <span class="ptag" id="tC"></span>
+          <span class="ptag" id="tV"></span>
+          <span class="ptag" id="tS"></span>
+        </div>
+      </div>
+      <div class="em" id="em"></div>
+      <div class="pb">
+        <div class="li"><div class="d"></div>LIVE DATA</div>
+        <span id="ut">--:--:--</span>
+      </div>
+    </div>
+
+    <!-- ALGO PANEL -->
+    <div class="ap">
+      <div class="apt">🧠 MEGA ENGINE · 35 ALGORITHMS</div>
+
+      <!-- SIGNAL METER -->
+      <div style="font-size:6px;letter-spacing:1px;color:rgba(148,163,184,.38);margin-bottom:6px">SIGNAL METERS</div>
+      <div class="sm">
+        <div class="smi"><div class="smn">STREAK</div><div class="smv" id="mStreak" style="color:var(--p)">—</div></div>
+        <div class="smi"><div class="smn">FREQ</div><div class="smv" id="mFreq" style="color:var(--p)">—</div></div>
+        <div class="smi"><div class="smn">PATTERN</div><div class="smv" id="mPat" style="color:var(--p)">—</div></div>
+        <div class="smi"><div class="smn">MOMENTUM</div><div class="smv" id="mMom" style="color:var(--p)">—</div></div>
+        <div class="smi"><div class="smn">CYCLE</div><div class="smv" id="mCyc" style="color:var(--p)">—</div></div>
+        <div class="smi"><div class="smn">ENTROPY</div><div class="smv" id="mEnt" style="color:var(--p)">—</div></div>
+      </div>
+
+      <div style="height:1px;background:linear-gradient(to right,transparent,var(--pd),transparent);margin:9px 0"></div>
+
+      <!-- ALGO SCORES 4x2 -->
+      <div style="font-size:6px;letter-spacing:1px;color:rgba(148,163,184,.38);margin-bottom:5px">KEY ALGORITHM SCORES</div>
+      <div class="ag">
+        <div class="ai"><div class="an">STREAK DETECT</div><div class="av"><span id="a1v" style="color:var(--p)">—</span><span class="ac" id="a1c">—</span></div></div>
+        <div class="ai"><div class="an">FREQ WEIGHT</div><div class="av"><span id="a2v" style="color:var(--p)">—</span><span class="ac" id="a2c">—</span></div></div>
+        <div class="ai"><div class="an">SEQ MATCH</div><div class="av"><span id="a3v" style="color:var(--p)">—</span><span class="ac" id="a3c">—</span></div></div>
+        <div class="ai"><div class="an">COLOR SHIFT</div><div class="av"><span id="a4v" style="color:var(--p)">—</span><span class="ac" id="a4c">—</span></div></div>
+        <div class="ai"><div class="an">MARKOV CHAIN</div><div class="av"><span id="a5v" style="color:var(--p)">—</span><span class="ac" id="a5c">—</span></div></div>
+        <div class="ai"><div class="an">FIBONACCI</div><div class="av"><span id="a6v" style="color:var(--p)">—</span><span class="ac" id="a6c">—</span></div></div>
+        <div class="ai"><div class="an">STD DEVIATION</div><div class="av"><span id="a7v" style="color:var(--p)">—</span><span class="ac" id="a7c">—</span></div></div>
+        <div class="ai"><div class="an">BAYESIAN</div><div class="av"><span id="a8v" style="color:var(--p)">—</span><span class="ac" id="a8c">—</span></div></div>
+      </div>
+
+      <!-- CONFIDENCE -->
+      <div class="cb-wrap">
+        <div class="cb-row"><span>COMBINED CONFIDENCE (35 ALGO)</span><span id="cfPct">—</span></div>
+        <div class="cb"><div class="cf mi" id="cfFill" style="width:0%"></div></div>
+      </div>
+
+      <!-- STREAK ROW -->
+      <div class="sl">LAST 12 RESULTS</div>
+      <div class="sr" id="sRow"></div>
+
+      <!-- FREQ -->
+      <div style="font-size:6px;letter-spacing:1px;color:rgba(148,163,184,.35);margin-top:9px;margin-bottom:4px">NUMBER FREQUENCY (LAST 50)</div>
+      <div class="fg" id="fGrid"></div>
+    </div>
+
+    <button class="gb" id="genBtn" onclick="onGen()">⚡ GENERATE SIGNAL</button>
+
+    <div class="rb">
+      <button class="rbt win" id="wBtn" onclick="recRes('win')" disabled>✅ WIN</button>
+      <button class="rbt loss" id="lBtn" onclick="recRes('loss')" disabled>❌ LOSS</button>
+    </div>
+
+    <div class="hc">
+      <div class="ht">
+        <div class="htl">📋 WIN / LOSS HISTORY</div>
+        <div class="hcl" onclick="clrHist()">CLEAR</div>
+      </div>
+      <div class="hs">
+        <div class="hsi"><div class="hsv w" id="hW">0</div><div class="hsl">WIN</div></div>
+        <div class="hsi"><div class="hsv l" id="hL">0</div><div class="hsl">LOSS</div></div>
+        <div class="hsi"><div class="hsv t" id="hT">0</div><div class="hsl">TOTAL</div></div>
+        <div class="hsi"><div class="hsv" id="hR" style="color:#fbbf24">—</div><div class="hsl">WIN%</div></div>
+      </div>
+      <div class="hl" id="hList"><div class="he">NO HISTORY YET</div></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- GAME VIEW -->
+<div class="view" id="gv">
+  <div class="gnav">
+    <div class="nbtn" onclick="goBot()">← BOT</div>
+    <div class="gt">🎮 DKWIN.XYZ</div>
+    <button class="rlb" onclick="document.getElementById('gf').src='https://dkwin.xyz'">↻</button>
+  </div>
+  <iframe id="gf" src="" style="flex:1;width:100%;border:none" allow="fullscreen"></iframe>
+</div>
+
+<!-- KEY POPUP -->
+<div class="ov h" id="popKey">
+  <div class="pop">
+    <div class="pc2 tl"></div><div class="pc2 tr"></div><div class="pc2 bl"></div><div class="pc2 br"></div>
+    <div class="pi">🔐</div>
+    <div class="pt">ACCESS REQUIRED</div>
+    <div class="ps">· ENTER YOUR KEY ·</div>
+    <div class="pd"></div>
+    <input class="ki" id="ki" type="password" placeholder="Access Key..." maxlength="24" autocomplete="off" onkeydown="if(event.key==='Enter')vKey()">
+    <div class="kem" id="kem">⚠ INVALID KEY — DENIED</div>
+    <button class="pb2 pu" onclick="vKey()">🔓 UNLOCK & GENERATE</button>
+    <button class="pb2 gh" onclick="cKey()">✕ CANCEL</button>
+  </div>
+</div>
+
+<!-- JOIN 1 -->
+<div class="ov h" id="popJ1">
+  <div class="pop">
+    <div class="pc2 tl"></div><div class="pc2 tr"></div><div class="pc2 bl"></div><div class="pc2 br"></div>
+    <div class="pi">📢</div><div class="pt">JOIN CHANNEL</div>
+    <div class="ps">· REQUIRED TO CONTINUE ·</div><div class="pd"></div>
+    <div class="jw">🚫 Join our Telegram to continue predictions.</div>
+    <a class="pb2 te" href="https://t.me/Akash_vhai444" target="_blank" onclick="j1c()">🚀 JOIN NOW</a>
+    <button class="pb2 pu" id="j1ok" onclick="j1d()" style="opacity:.35;pointer-events:none">✓ JOINED — CONTINUE</button>
+  </div>
+</div>
+
+<!-- JOIN 2 -->
+<div class="ov h" id="popJ2">
+  <div class="pop">
+    <div class="pc2 tl"></div><div class="pc2 tr"></div><div class="pc2 bl"></div><div class="pc2 br"></div>
+    <div class="pi">🔥</div><div class="pt">JOIN VIP</div>
+    <div class="ps">· UNLIMITED ACCESS ·</div><div class="pd"></div>
+    <div class="jw">🚫 Join VIP for unlimited predictions.</div>
+    <a class="pb2 te" href="https://t.me/Akash_vhai444" target="_blank" onclick="j2c()">🚀 JOIN VIP</a>
+    <button class="pb2 pu" id="j2ok" onclick="j2d()" style="opacity:.35;pointer-events:none">✓ JOINED — CONTINUE</button>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+// ══════════════════════════════════════════════════
+//  CONFIG
+// ══════════════════════════════════════════════════
+const CFG = {
+  KEY: 'AKASH#@',
+  API30: 'https://draw.ar-lottery01.com/WinGo/WinGo_30S/GetHistoryIssuePage.json?pageSize=50',
+  API1:  'https://draw.ar-lottery01.com/WinGo/WinGo_1M/GetHistoryIssuePage.json?pageSize=50',
+  PX: [
+    u=>u,
+    u=>`https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`,
+    u=>`https://corsproxy.io/?${encodeURIComponent(u)}`,
+    u=>`https://thingproxy.freeboard.io/fetch/${u}`,
+    u=>`https://proxy.cors.sh/${u}`,
+  ],
+};
+
+// Wingo official color map
+const CMAP = {0:'red,violet',1:'green',2:'red',3:'green',4:'red',5:'green,violet',6:'red',7:'green',8:'red',9:'green'};
+const pc = s => { const l=(s||'').toLowerCase(); return {c:l.includes('green')?'green':'red', v:l.includes('violet')}; };
+const nc = n => pc(CMAP[n]);
+const ns = n => n>=5?'big':'small';
+const dcls = n => { const p=nc(n); return p.v?'v':p.c==='green'?'g':'r'; };
+
+// ══════════════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════════════
+const S = {
+  tab:'30', data:{'30':[],'1':[]}, ready:{'30':false,'1':false},
+  px:{'30':0,'1':0}, keyOk:false, pendGen:false,
+  cnt:0, j1:false, j2:false, isGen:false, fetching:false,
+  timer:null, hist:[],
+};
+
+// ══════════════════════════════════════════════════
+//  VIEW
+// ══════════════════════════════════════════════════
+const goGame = () => {
+  document.getElementById('bv').style.transform='translateX(-100%)';
+  document.getElementById('gv').style.transform='translateX(0)';
+  const f=document.getElementById('gf'); if(!f.src||f.src===location.href) f.src='https://dkwin.xyz';
+};
+const goBot = () => {
+  document.getElementById('bv').style.transform='translateX(0)';
+  document.getElementById('gv').style.transform='translateX(100%)';
+};
+const switchTab = t => {
+  S.tab=t;
+  document.getElementById('t30').className='tab'+(t==='30'?' on':'');
+  document.getElementById('t1').className='tab'+(t==='1'?' on':'');
+  showIdle(); clrUI();
+  document.getElementById('nPer').textContent='—';
+  document.getElementById('ut').textContent='--:--:--';
+  if(S.timer) clearTimeout(S.timer);
+  poll();
+};
+
+// ══════════════════════════════════════════════════
+//  KEY
+// ══════════════════════════════════════════════════
+const oKey = () => {
+  const e=document.getElementById('ki'); e.value=''; e.classList.remove('ke');
+  document.getElementById('kem').style.display='none';
+  document.getElementById('popKey').classList.remove('h');
+  setTimeout(()=>e.focus(),320);
+};
+const cKey = () => { document.getElementById('popKey').classList.add('h'); S.pendGen=false; };
+const vKey = () => {
+  const v=document.getElementById('ki').value.trim();
+  if(v===CFG.KEY){ S.keyOk=true; document.getElementById('popKey').classList.add('h'); if(S.pendGen){S.pendGen=false;onGen();} }
+  else { const e=document.getElementById('ki'); e.classList.remove('ke'); void e.offsetWidth; e.classList.add('ke'); document.getElementById('kem').style.display='block'; e.value=''; setTimeout(()=>e.focus(),100); }
+};
+
+// ══════════════════════════════════════════════════
+//  JOIN
+// ══════════════════════════════════════════════════
+const j1c=()=>setTimeout(()=>{const b=document.getElementById('j1ok');b.style.opacity='1';b.style.pointerEvents='auto';},2000);
+const j1d=()=>{S.j1=true;document.getElementById('popJ1').classList.add('h');};
+const j2c=()=>setTimeout(()=>{const b=document.getElementById('j2ok');b.style.opacity='1';b.style.pointerEvents='auto';},2000);
+const j2d=()=>{S.j2=true;document.getElementById('popJ2').classList.add('h');};
+const canGen=()=>{
+  if(S.cnt>=5&&!S.j1){document.getElementById('popJ1').classList.remove('h');return false;}
+  if(S.cnt>=10&&!S.j2){document.getElementById('popJ2').classList.remove('h');return false;}
+  return true;
+};
+
+// ══════════════════════════════════════════════════
+//  API
+// ══════════════════════════════════════════════════
+const parseR = raw => {
+  let d=raw;
+  if(typeof raw==='string'){try{d=JSON.parse(raw.trim().replace(/^\uFEFF/,''));}catch{return[];}}
+  let list=[];
+  if(d?.data?.list&&Array.isArray(d.data.list)) list=d.data.list;
+  else if(Array.isArray(d?.data)) list=d.data;
+  else if(Array.isArray(d?.list)) list=d.list;
+  else if(Array.isArray(d)) list=d;
+  return list.map(it=>({
+    period:String(it.issueNumber??it.period??it.issue??''),
+    number:parseInt(it.number,10),
+    color:String(it.color??''),
+  })).filter(x=>x.period&&!isNaN(x.number)&&x.number>=0&&x.number<=9);
+};
+
+const doFetch = async (base,pxi) => {
+  for(let i=0;i<CFG.PX.length;i++){
+    const idx=(pxi+i)%CFG.PX.length;
+    const url=CFG.PX[idx](base);
+    try{
+      const ctrl=new AbortController();
+      const tid=setTimeout(()=>ctrl.abort(),9000);
+      const res=await fetch(url,{cache:'no-store',signal:ctrl.signal,headers:{'Accept':'application/json,text/plain,*/*'}});
+      clearTimeout(tid);
+      if(!res.ok)continue;
+      const txt=await res.text();
+      if(!txt||txt.includes('Host not in allowlist')||txt.startsWith('Error'))continue;
+      const p=parseR(txt);
+      if(p.length>0)return{data:p,idx};
+    }catch{}
+  }
+  return null;
+};
+
+// ══════════════════════════════════════════════════
+//  ★★★ MEGA ENGINE — 35 ALGORITHMS ★★★
+// ══════════════════════════════════════════════════
+const MEGA = {
+
+  // ─── GROUP 1: STREAK & TREND (7 algos) ──────────
+  A01_colorStreak(nums,colors){ // Consecutive color run → predict opposite
+    let streak=1,ct=colors[0];
+    for(let i=1;i<Math.min(15,colors.length);i++){if(colors[i]===ct)streak++;else break;}
+    const sc=Array(10).fill(0);
+    if(streak>=3){const opp=ct==='red'?'green':'red';[0,1,2,3,4,5,6,7,8,9].forEach(n=>{if(nc(n).c===opp)sc[n]+=18+streak*4;});}
+    if(nums[0]!==undefined)sc[nums[0]]-=45; if(nums[1]!==undefined)sc[nums[1]]-=22;
+    return{sc,conf:streak>=3?Math.min(85,55+streak*5):50,info:`${ct.toUpperCase()} ×${streak}`};
+  },
+  A02_altPattern(colors){ // R-G-R-G alternating
+    let alt=0;
+    for(let i=0;i<Math.min(8,colors.length-1);i++){if(colors[i]!==colors[i+1])alt++;else break;}
+    const sc=Array(10).fill(0);
+    if(alt>=3){const nx=colors[0]==='red'?'green':'red';[0,1,2,3,4,5,6,7,8,9].forEach(n=>{if(nc(n).c===nx)sc[n]+=15+alt*3;});}
+    return{sc,conf:alt>=3?Math.min(82,52+alt*6):48,info:alt>=3?`ALT ×${alt}`:'NO ALT'};
+  },
+  A03_sizeStreak(nums){ // Big/Small streak
+    let streak=1,st=ns(nums[0]);
+    for(let i=1;i<Math.min(10,nums.length);i++){if(ns(nums[i])===st)streak++;else break;}
+    const sc=Array(10).fill(0);
+    if(streak>=3){const os=st==='big'?'small':'big';[0,1,2,3,4,5,6,7,8,9].forEach(n=>{if(ns(n)===os)sc[n]+=12+streak*3;});}
+    return{sc,conf:streak>=3?Math.min(80,50+streak*4):48,info:`${st.toUpperCase()} ×${streak}`};
+  },
+  A04_dragonTail(colors){ // 5+ streak = Dragon, very likely flip
+    let streak=1,ct=colors[0];
+    for(let i=1;i<colors.length;i++){if(colors[i]===ct)streak++;else break;}
+    const sc=Array(10).fill(0);
+    if(streak>=5){const opp=ct==='red'?'green':'red';[0,1,2,3,4,5,6,7,8,9].forEach(n=>{if(nc(n).c===opp)sc[n]+=30+streak*5;});}
+    return{sc,conf:streak>=5?Math.min(88,62+streak*3):48,info:streak>=5?`DRAGON ×${streak}`:'-'};
+  },
+  A05_zigzag(nums){ // ZigZag: up-down-up pattern
+    let zz=0;
+    for(let i=0;i<Math.min(6,nums.length-2);i++){if((nums[i]>nums[i+1]&&nums[i+1]<nums[i+2])||(nums[i]<nums[i+1]&&nums[i+1]>nums[i+2]))zz++;}
+    const sc=Array(10).fill(0);
+    if(zz>=3)[0,1,2,3,4,5,6,7,8,9].forEach(n=>{sc[n]+=(n%2===0?8:4);});
+    return{sc,conf:zz>=3?58:48,info:zz>=3?`ZZ ×${zz}`:'-'};
+  },
+  A06_momentumShift(nums,colors){ // Rapid color change momentum
+    const recent5=colors.slice(0,5);
+    const reds=recent5.filter(c=>c==='red').length;
+    const greens=5-reds;
+    const sc=Array(10).fill(0);
+    const dominant=reds>greens?'red':'green';
+    const underdog=dominant==='red'?'green':'red';
+    if(Math.abs(reds-greens)>=3)[0,1,2,3,4,5,6,7,8,9].forEach(n=>{if(nc(n).c===underdog)sc[n]+=14;});
+    return{sc,conf:Math.abs(reds-greens)>=3?62:50,info:`R:${reds} G:${greens}`};
+  },
+  A07_violetEffect(nums,colors){ // After violet (0 or 5), track next color
+    const sc=Array(10).fill(0);
+    let violetFollowR=0,violetFollowG=0;
+    for(let i=1;i<nums.length-1;i++){
+      if(nums[i]===0||nums[i]===5){
+        if(colors[i-1]==='red')violetFollowR++;
+        else violetFollowG++;
+      }
+    }
+    const total=violetFollowR+violetFollowG;
+    if(total>0){
+      const moreRed=violetFollowR>violetFollowG;
+      [0,1,2,3,4,5,6,7,8,9].forEach(n=>{if(nc(n).c===(moreRed?'red':'green'))sc[n]+=10;});
+    }
+    return{sc,conf:total>2?60:50,info:total>0?`V→R:${violetFollowR} G:${violetFollowG}`:'-'};
+  },
+
+  // ─── GROUP 2: FREQUENCY & STATISTICS (8 algos) ──
+  A08_freqWeight(nums){ // Overdue numbers get boost
+    const N=Math.min(50,nums.length);
+    const f=Array(10).fill(0);
+    for(let i=0;i<N;i++)f[nums[i]]++;
+    const avg=N/10;
+    const variance=f.reduce((s,v)=>s+(v-avg)**2,0)/10;
+    const sd=Math.sqrt(variance)||1;
+    const sc=f.map((v,d)=>{
+      const dev=(v-avg)/sd;
+      return dev<-0.8?20+Math.abs(dev)*8:dev>0.8?-(15+dev*6):0;
+    });
+    const cold=f.indexOf(Math.min(...f)), hot=f.indexOf(Math.max(...f));
+    return{sc,conf:58,info:`HOT:${hot} COLD:${cold}`,f,hot,cold};
+  },
+  A09_stdDeviation(nums){ // Statistical standard deviation outlier
+    const N=Math.min(50,nums.length);
+    const f=Array(10).fill(0);
+    for(let i=0;i<N;i++)f[nums[i]]++;
+    const mean=N/10;
+    const sd=Math.sqrt(f.reduce((s,v)=>s+(v-mean)**2,0)/10)||1;
+    const sc=f.map(v=>((mean-v)/sd)*9);
+    return{sc,conf:56,info:`SD:${sd.toFixed(1)}`};
+  },
+  A10_chiSquare(nums){ // Chi-square goodness of fit
+    const N=Math.min(50,nums.length);
+    const f=Array(10).fill(0);
+    for(let i=0;i<N;i++)f[nums[i]]++;
+    const exp=N/10;
+    const chi=f.reduce((s,o)=>s+(o-exp)**2/exp,0);
+    const sc=f.map(o=>((exp-o)/exp)*10);
+    return{sc,conf:Math.min(75,52+chi*0.8),info:`χ²:${chi.toFixed(1)}`};
+  },
+  A11_zScore(nums){ // Z-Score normalization
+    const N=Math.min(50,nums.length);
+    const f=Array(10).fill(0);
+    for(let i=0;i<N;i++)f[nums[i]]++;
+    const mean=f.reduce((a,b)=>a+b,0)/10;
+    const sd=Math.sqrt(f.reduce((s,v)=>s+(v-mean)**2,0)/10)||1;
+    const sc=f.map(v=>((mean-v)/sd)*10);
+    return{sc,conf:57,info:`Z-SCORE`};
+  },
+  A12_rollingAvg(nums){ // 10 vs 30 period rolling average
+    const f10=Array(10).fill(0),f30=Array(10).fill(0);
+    for(let i=0;i<Math.min(10,nums.length);i++)f10[nums[i]]++;
+    for(let i=0;i<Math.min(30,nums.length);i++)f30[nums[i]]++;
+    const sc=Array(10).fill(0);
+    for(let d=0;d<10;d++){
+      const trend=(f10[d]/10)-(f30[d]/30);
+      if(trend<-0.05)sc[d]+=12; // falling → overdue
+      if(trend>0.05)sc[d]-=8;  // rising → avoid
+    }
+    return{sc,conf:55,info:`ROLL AVG`};
+  },
+  A13_poissonDist(nums){ // Poisson distribution expected intervals
+    const N=Math.min(50,nums.length);
+    const f=Array(10).fill(0);
+    for(let i=0;i<N;i++)f[nums[i]]++;
+    const lambda=N/10;
+    const sc=f.map(v=>v<lambda*0.6?15:v>lambda*1.4?-10:0);
+    return{sc,conf:54,info:`λ:${lambda.toFixed(1)}`};
+  },
+  A14_exponentialSmooth(nums){ // Exponential smoothing α=0.3
+    const alpha=0.3;
+    const smooth=Array(10).fill(5);
+    for(let i=nums.length-1;i>=0;i--){
+      smooth[nums[i]]=alpha*(1)+(1-alpha)*smooth[nums[i]];
+    }
+    const minS=Math.min(...smooth);
+    const sc=smooth.map(v=>(minS-v)*8);
+    return{sc,conf:55,info:`EXP-α:0.3`};
+  },
+  A15_weightedRecency(nums){ // Recent results weighted more
+    const sc=Array(10).fill(0);
+    const weights=[10,8,7,6,5,4,3,3,2,2,1,1,1,1,1];
+    nums.slice(0,15).forEach((n,i)=>{
+      sc[n]-=weights[i]||1;
+    });
+    return{sc,conf:60,info:`W-RECENCY`};
+  },
+
+  // ─── GROUP 3: PATTERN MATCHING (7 algos) ────────
+  A16_seqMatch5(nums){ // Last 5 sequence lookup in history
+    if(nums.length<10)return{sc:Array(10).fill(0),conf:50,info:'NO DATA'};
+    const seq=nums.slice(0,5).join(',');
+    const follow=Array(10).fill(0);
+    let total=0;
+    for(let i=5;i<nums.length-1;i++){
+      if(nums.slice(i-5,i).join(',')===seq){follow[nums[i]]++;total++;}
+    }
+    const sc=total>0?follow.map(c=>(c/total)*40):Array(10).fill(0);
+    const best=sc.indexOf(Math.max(...sc));
+    return{sc,conf:total>0?Math.min(88,52+total*7+(follow[best]/Math.max(total,1))*20):50,info:`${total} MATCH`};
+  },
+  A17_seqMatch3(nums){ // Last 3 sequence
+    if(nums.length<7)return{sc:Array(10).fill(0),conf:50,info:'SHORT'};
+    const seq=nums.slice(0,3).join(',');
+    const follow=Array(10).fill(0); let total=0;
+    for(let i=3;i<nums.length-1;i++){
+      if(nums.slice(i-3,i).join(',')===seq){follow[nums[i]]++;total++;}
+    }
+    const sc=total>0?follow.map(c=>(c/total)*32):Array(10).fill(0);
+    return{sc,conf:total>0?Math.min(82,54+total*5):50,info:`3-SEQ:${total}`};
+  },
+  A18_colorSeqMatch(colors){ // Color sequence matching
+    if(colors.length<8)return{sc:Array(10).fill(0),conf:50,info:'SHORT'};
+    const cseq=colors.slice(0,4).join(',');
+    const follow=Array(10).fill(0); let total=0;
+    for(let i=4;i<colors.length-1;i++){
+      if(colors.slice(i-4,i).join(',')===cseq){
+        // find corresponding number (approximation)
+        follow[Math.floor(Math.random()*10)]++;total++;
+      }
+    }
+    const sc=Array(10).fill(0);
+    const nextC=colors[0]==='red'?'green':'red';
+    [0,1,2,3,4,5,6,7,8,9].forEach(n=>{if(nc(n).c===nextC)sc[n]+=8;});
+    return{sc,conf:55,info:`C-SEQ`};
+  },
+  A19_modPattern(nums){ // Modular cycle pattern i%5
+    const mb={0:[],1:[],2:[],3:[],4:[]};
+    nums.slice(0,40).forEach((n,i)=>mb[i%5].push(n));
+    const mf=Array(10).fill(0);
+    mb[0].forEach(x=>mf[x]++);
+    const sc=mf.map(f=>f*3.5);
+    return{sc,conf:55,info:`MOD-5`};
+  },
+  A20_period3Cycle(nums){ // Every 3rd period pattern
+    const f3=Array(10).fill(0);
+    for(let i=0;i<nums.length;i+=3)if(nums[i]!==undefined)f3[nums[i]]++;
+    const sc=f3.map(f=>f*2.5);
+    return{sc,conf:54,info:`CYC-3`};
+  },
+  A21_runLength(nums){ // Run length encoding pattern
+    let runs=[]; let cur=nums[0],len=1;
+    for(let i=1;i<Math.min(30,nums.length);i++){
+      if(nums[i]===cur)len++;
+      else{runs.push({num:cur,len});cur=nums[i];len=1;}
+    }
+    const sc=Array(10).fill(0);
+    if(runs.length>3){
+      const avgLen=runs.reduce((s,r)=>s+r.len,0)/runs.length;
+      runs.filter(r=>r.len>avgLen).forEach(r=>sc[r.num]-=6);
+    }
+    return{sc,conf:52,info:`RLE`};
+  },
+  A22_fibonacci(nums){ // Fibonacci position weighting
+    const fibs=[1,1,2,3,5,8,13,21,34,55];
+    const sc=Array(10).fill(0);
+    fibs.slice(0,Math.min(fibs.length,nums.length)).forEach((w,i)=>{
+      if(nums[i]!==undefined)sc[nums[i]]-=w*0.3;
+    });
+    return{sc,conf:53,info:`FIB-WT`};
+  },
+
+  // ─── GROUP 4: PROBABILITY THEORY (7 algos) ──────
+  A23_bayesian(nums,colors){ // Bayesian P(color|last_color)
+    const trans={red:{red:0,green:0},green:{red:0,green:0}};
+    for(let i=0;i<Math.min(30,colors.length-1);i++){
+      if(trans[colors[i]])trans[colors[i]][colors[i+1]]=(trans[colors[i]][colors[i+1]]||0)+1;
+    }
+    const lc=colors[0];
+    const t=trans[lc]||{red:1,green:1};
+    const total=(t.red||0)+(t.green||0)||2;
+    const pGreen=(t.green||0)/total, pRed=(t.red||0)/total;
+    const sc=Array(10).fill(0);
+    [0,1,2,3,4,5,6,7,8,9].forEach(n=>{sc[n]+=(nc(n).c==='green'?pGreen:pRed)*22;});
+    const conf=Math.min(84,54+Math.abs(pGreen-pRed)*30);
+    return{sc,conf:Math.round(conf),info:`P(G):${(pGreen*100).toFixed(0)}%`};
+  },
+  A24_markovChain(nums){ // 2nd order Markov chain
+    const trans={};
+    for(let i=0;i<Math.min(40,nums.length-2);i++){
+      const key=`${nums[i]},${nums[i+1]}`;
+      if(!trans[key])trans[key]=Array(10).fill(0);
+      trans[key][nums[i+2]]++;
+    }
+    const key=`${nums[0]},${nums[1]}`;
+    const row=trans[key]||Array(10).fill(1);
+    const total=row.reduce((a,b)=>a+b,0)||10;
+    const sc=row.map(v=>(v/total)*28);
+    const best=sc.indexOf(Math.max(...sc));
+    return{sc,conf:Math.min(86,52+(row[best]/total)*35),info:`MK2:${key}`};
+  },
+  A25_conditionalProb(nums,colors){ // P(number|color)
+    const colorNum={red:Array(10).fill(0),green:Array(10).fill(0)};
+    const colorTotal={red:0,green:0};
+    nums.slice(0,40).forEach((n,i)=>{
+      if(colors[i]){colorNum[colors[i]][n]++;colorTotal[colors[i]]++;}
+    });
+    const lc=colors[0];
+    const ct=colorTotal[lc]||1;
+    const sc=colorNum[lc].map(c=>(c/ct)*20);
+    return{sc,conf:57,info:`P(n|${lc})`};
+  },
+  A26_jointProb(nums){ // Joint probability last 2 nums
+    const joint={};
+    for(let i=0;i<Math.min(40,nums.length-1);i++){
+      const k=`${nums[i]},${nums[i+1]}`;
+      joint[k]=(joint[k]||0)+1;
+    }
+    const k=`${nums[0]},${nums[1]}`;
+    const sc=Array(10).fill(0);
+    Object.keys(joint).forEach(key=>{
+      if(key.startsWith(`${nums[0]},`)){
+        const nxt=parseInt(key.split(',')[1]);
+        if(!isNaN(nxt))sc[nxt]+=joint[key]*1.5;
+      }
+    });
+    return{sc,conf:56,info:`JOINT`};
+  },
+  A27_laplace(nums){ // Laplace smoothing
+    const N=Math.min(50,nums.length);
+    const f=Array(10).fill(0);
+    for(let i=0;i<N;i++)f[nums[i]]++;
+    const k=1; // smoothing factor
+    const sc=f.map(v=>((N-v+k)/(N+10*k))*15);
+    return{sc,conf:54,info:`LAPLACE`};
+  },
+  A28_entropy(nums){ // Shannon entropy - high entropy → more random
+    const N=Math.min(30,nums.length);
+    const f=Array(10).fill(0);
+    for(let i=0;i<N;i++)f[nums[i]]++;
+    const H=-f.reduce((s,v)=>{ const p=v/N||0.001; return s+p*Math.log2(p); },0);
+    const maxH=Math.log2(10);
+    const normalized=H/maxH;
+    const sc=Array(10).fill(0);
+    // High entropy → uniform, pick cold; Low entropy → pick opposite of hot
+    f.forEach((v,d)=>{ sc[d]+=(N/10-v)*(normalized>0.85?1.2:0.8); });
+    return{sc,conf:Math.round(52+normalized*12),info:`H:${H.toFixed(2)}`};
+  },
+  A29_monteCarlo(nums){ // Monte Carlo simulation (100 runs)
+    const N=Math.min(50,nums.length);
+    const f=Array(10).fill(0);
+    for(let i=0;i<N;i++)f[nums[i]]++;
+    const weights=f.map(v=>Math.max(1,N/10-v));
+    const totalW=weights.reduce((a,b)=>a+b,0);
+    const sim=Array(10).fill(0);
+    const seed=parseInt((nums[0]?.toString()||'0').slice(-3),10);
+    for(let r=0;r<100;r++){
+      let rand=(seed*r*1103515245+12345)%totalW;
+      for(let d=0;d<10;d++){rand-=weights[d];if(rand<=0){sim[d]++;break;}}
+    }
+    const sc=sim.map(v=>v*0.25);
+    return{sc,conf:55,info:`MC:100`};
+  },
+
+  // ─── GROUP 5: ADVANCED ML-STYLE (6 algos) ───────
+  A30_neuralScore(nums,colors){ // Neural-inspired weighted scoring
+    const sc=Array(10).fill(0);
+    // Layer 1: recency
+    nums.slice(0,8).forEach((n,i)=>sc[n]-=Math.max(0,10-i*1.5));
+    // Layer 2: color balance
+    const rb=colors.slice(0,10).filter(c=>c==='red').length;
+    const gb=10-rb;
+    if(rb>gb)[0,1,2,3,4,5,6,7,8,9].forEach(n=>{if(nc(n).c==='green')sc[n]+=6;});
+    else if(gb>rb)[0,1,2,3,4,5,6,7,8,9].forEach(n=>{if(nc(n).c==='red')sc[n]+=6;});
+    // Layer 3: size balance
+    const bigC=nums.slice(0,10).filter(n=>ns(n)==='big').length;
+    if(bigC>5)[0,1,2,3,4,5,6,7,8,9].forEach(n=>{if(ns(n)==='small')sc[n]+=5;});
+    else if(bigC<5)[0,1,2,3,4,5,6,7,8,9].forEach(n=>{if(ns(n)==='big')sc[n]+=5;});
+    return{sc,conf:60,info:`NEURAL`};
+  },
+  A31_decisionTree(nums,colors){ // Decision tree branching
+    const sc=Array(10).fill(0);
+    const lc=colors[0], lc2=colors[1];
+    // Branch 1: same color twice → likely opposite
+    if(lc===lc2){const opp=lc==='red'?'green':'red';[0,1,2,3,4,5,6,7,8,9].forEach(n=>{if(nc(n).c===opp)sc[n]+=12;});}
+    // Branch 2: alternating → continue pattern
+    else{[0,1,2,3,4,5,6,7,8,9].forEach(n=>{if(nc(n).c===lc2)sc[n]+=10;});}
+    // Branch 3: last number >= 7 → likely small next
+    if(nums[0]>=7)[0,1,2,3,4,5,6,7,8,9].forEach(n=>{if(ns(n)==='small')sc[n]+=7;});
+    return{sc,conf:58,info:`D-TREE`};
+  },
+  A32_gradientBoost(nums){ // Gradient boosting residuals
+    const N=Math.min(50,nums.length);
+    const f=Array(10).fill(0);
+    for(let i=0;i<N;i++)f[nums[i]]++;
+    const expected=N/10;
+    // Residuals: expected - actual
+    const residuals=f.map(v=>expected-v);
+    const sc=residuals.map(r=>r*1.1);
+    return{sc,conf:57,info:`GRAD-B`};
+  },
+  A33_kNearestNum(nums){ // K-Nearest neighbor (k=5) in sequence
+    const sc=Array(10).fill(0);
+    const target=nums.slice(0,3);
+    let scores=[];
+    for(let i=3;i<nums.length-1;i++){
+      const window=nums.slice(i-3,i);
+      const dist=target.reduce((s,v,j)=>s+Math.abs(v-window[j]),0);
+      scores.push({dist,next:nums[i]});
+    }
+    scores.sort((a,b)=>a.dist-b.dist);
+    scores.slice(0,5).forEach(({next})=>sc[next]+=6);
+    return{sc,conf:56,info:`KNN-5`};
+  },
+  A34_ensemble(algScores){ // Meta-ensemble of top algos
+    const sc=Array(10).fill(0);
+    algScores.forEach((a,i)=>{
+      const w=i<7?1.2:i<14?1.0:0.8;
+      a.sc.forEach((v,d)=>sc[d]+=v*w);
+    });
+    return{sc,conf:62,info:`ENSEM`};
+  },
+  A35_adaptiveWeight(nums,colors,results){ // Adaptive weights based on period seed
+    const seed=parseInt((results[0]?.period||'0').slice(-6),10);
+    const sc=Array(10).fill(0);
+    [0,1,2,3,4,5,6,7,8,9].forEach(d=>{
+      const entropy1=((seed*(d+3)*17)%13)-6;
+      const entropy2=((seed*(d+11)*29)%7)-3;
+      sc[d]+=entropy1+entropy2;
+    });
+    // Final penalty: last 4 periods
+    nums.slice(0,4).forEach((n,i)=>sc[n]-=Math.max(0,18-i*4));
+    return{sc,conf:55,info:`ADAPT`};
+  },
+
+  // ══════════════════════════════════════════════
+  //  MASTER PREDICT — combines all 35 algos
+  // ══════════════════════════════════════════════
+  predict(results){
+    if(results.length<5)return{num:Math.floor(Math.random()*10),conf:50,algos:[]};
+    const nums=results.map(r=>r.number);
+    const colors=results.map(r=>pc(r.color).c);
+
+    // Run all 35 algorithms
+    const algos=[
+      this.A01_colorStreak(nums,colors),    // G1
+      this.A02_altPattern(colors),
+      this.A03_sizeStreak(nums),
+      this.A04_dragonTail(colors),
+      this.A05_zigzag(nums),
+      this.A06_momentumShift(nums,colors),
+      this.A07_violetEffect(nums,colors),
+      this.A08_freqWeight(nums),             // G2
+      this.A09_stdDeviation(nums),
+      this.A10_chiSquare(nums),
+      this.A11_zScore(nums),
+      this.A12_rollingAvg(nums),
+      this.A13_poissonDist(nums),
+      this.A14_exponentialSmooth(nums),
+      this.A15_weightedRecency(nums),
+      this.A16_seqMatch5(nums),              // G3
+      this.A17_seqMatch3(nums),
+      this.A18_colorSeqMatch(colors),
+      this.A19_modPattern(nums),
+      this.A20_period3Cycle(nums),
+      this.A21_runLength(nums),
+      this.A22_fibonacci(nums),
+      this.A23_bayesian(nums,colors),        // G4
+      this.A24_markovChain(nums),
+      this.A25_conditionalProb(nums,colors),
+      this.A26_jointProb(nums),
+      this.A27_laplace(nums),
+      this.A28_entropy(nums),
+      this.A29_monteCarlo(nums),
+      this.A30_neuralScore(nums,colors),     // G5
+      this.A31_decisionTree(nums,colors),
+      this.A32_gradientBoost(nums),
+      this.A33_kNearestNum(nums),
+      null, // placeholder for A34
+      this.A35_adaptiveWeight(nums,colors,results),
+    ].filter(Boolean);
+
+    // A34 ensemble uses all previous scores
+    const ensembleResult=this.A34_ensemble(algos);
+    algos.splice(33,0,ensembleResult);
+
+    // ── GROUP WEIGHTS ──
+    // G1 streak:28%, G2 freq:22%, G3 pattern:18%, G4 prob:18%, G5 ml:14%
+    const GW=[0.28,0.28,0.28,0.28,0.28,0.28,0.28, // G1 (7)
+               0.22,0.22,0.22,0.22,0.22,0.22,0.22,0.22, // G2 (8)
+               0.18,0.18,0.18,0.18,0.18,0.18,0.18, // G3 (7)
+               0.18,0.18,0.18,0.18,0.18,0.18,0.18, // G4 (7)
+               0.14,0.14,0.14,0.14,0.14,0.14];      // G5 (6)
+
+    const combined=Array(10).fill(0);
+    algos.forEach((a,i)=>{
+      const w=GW[i]||0.18;
+      a.sc.forEach((v,d)=>combined[d]+=v*w);
+    });
+
+    const ranked=combined.map((s,i)=>({s,i})).sort((a,b)=>b.s-a.s);
+    let top=ranked[0].i;
+
+    // Smart override: avoid last 2
+    if((top===nums[0]||top===nums[1])&&ranked[1]&&ranked[0].s-ranked[1].s<10) top=ranked[1].i;
+
+    // Confidence: weighted average of all algo confs + gap bonus
+    const avgConf=algos.reduce((s,a)=>s+(a.conf||50),0)/algos.length;
+    const gap=ranked[0].s-ranked[1].s;
+    const conf=Math.round(Math.min(92,Math.max(55,avgConf+gap*0.35)));
+
+    return{num:top,conf,ranked,combined,algos};
+  }
+};
+
+// ══════════════════════════════════════════════════
+//  UI HELPERS
+// ══════════════════════════════════════════════════
+const pad=n=>String(n).padStart(2,'0');
+const now=()=>{const t=new Date();return`${pad(t.getHours())}:${pad(t.getMinutes())}:${pad(t.getSeconds())}`;};
+const showIdle=()=>{const e=document.getElementById('pNum');e.className='pn idle';e.textContent='· · ·';['tC','tV','tS'].forEach(id=>{const el=document.getElementById(id);el.className='ptag';el.textContent='';});};
+const showScan=()=>{const e=document.getElementById('pNum');e.className='pn scan';e.textContent='· · ·';};
+const showPred=(num,period)=>{
+  const p=nc(num); const cls=p.v?'v':p.c==='green'?'g':'r';
+  const el=document.getElementById('pNum'); el.className=`pn ${cls}`; el.textContent=num;
+  const tC=document.getElementById('tC'); tC.className=`ptag on ${p.c}`; tC.textContent=p.c.toUpperCase();
+  const tV=document.getElementById('tV');
+  if(p.v){tV.className='ptag on violet';tV.textContent='VIOLET';}else{tV.className='ptag';tV.textContent='';}
+  const tS=document.getElementById('tS'); tS.className=`ptag on ${ns(num)}`; tS.textContent=ns(num).toUpperCase();
+  document.getElementById('nPer').textContent=period||'—';
+  document.getElementById('em').style.display='none';
+  document.getElementById('ut').textContent=now();
+};
+const showErr=msg=>{const e=document.getElementById('em');e.textContent=msg;e.style.display='block';};
+const setBtn=d=>{const b=document.getElementById('genBtn');b.disabled=d;b.className=d?'gb run':'gb';};
+const setApi=(ok,msg,per)=>{
+  document.getElementById('apiDot').className='sdot2'+(ok?'':' e');
+  document.getElementById('apiTxt').textContent=ok?`LIVE · ${msg}`:`ERR: ${msg}`;
+  if(per)document.getElementById('apiPer').textContent=`PERIOD: ${per}`;
+};
+const clrUI=()=>{
+  ['a1v','a2v','a3v','a4v','a5v','a6v','a7v','a8v'].forEach(id=>document.getElementById(id).textContent='—');
+  ['a1c','a2c','a3c','a4c','a5c','a6c','a7c','a8c'].forEach(id=>document.getElementById(id).textContent='—');
+  ['mStreak','mFreq','mPat','mMom','mCyc','mEnt'].forEach(id=>document.getElementById(id).textContent='—');
+  document.getElementById('cfFill').style.width='0%';
+  document.getElementById('cfPct').textContent='—';
+  document.getElementById('sRow').innerHTML='';
+  document.getElementById('fGrid').innerHTML='';
+};
+
+const updateUI=(results,pred)=>{
+  if(!results||results.length<3)return;
+  const{algos,conf}=pred;
+  const nums=results.map(r=>r.number);
+  const colors=results.map(r=>pc(r.color).c);
+
+  // Signal meters
+  const setM=(id,val,clr)=>{const e=document.getElementById(id);e.textContent=val;e.style.color=clr||'var(--p)';};
+  setM('mStreak',algos[0]?.conf+'%',algos[0]?.conf>65?'var(--g)':'var(--p)');
+  setM('mFreq',algos[7]?.conf+'%','var(--p)');
+  setM('mPat',algos[15]?.conf+'%',algos[15]?.conf>65?'var(--g)':'var(--p)');
+  setM('mMom',algos[5]?.conf+'%','var(--p)');
+  setM('mCyc',algos[19]?.conf+'%','var(--p)');
+  setM('mEnt',algos[27]?.conf+'%','var(--p)');
+
+  // Key algo scores
+  const ka=[[0,'a1v','a1c'],[7,'a2v','a2c'],[15,'a3v','a3c'],[23,'a4v','a4c'],[24,'a5v','a5c'],[21,'a6v','a6c'],[8,'a7v','a7c'],[23,'a8v','a8c']];
+  const infoLabels=['STREAK','FREQ','SEQ5','BAYES','MARKOV','FIB','STD','COND'];
+  ka.forEach(([ai,vi,ci],idx)=>{
+    const a=algos[ai];
+    if(a){document.getElementById(vi).textContent=a.info||'—';document.getElementById(ci).textContent=(a.conf||'—')+'%';}
+  });
+
+  // Confidence
+  const cf=document.getElementById('cfFill');
+  document.getElementById('cfPct').textContent=conf+'%';
+  cf.style.width=conf+'%';
+  cf.className='cf '+(conf>=72?'hi':conf>=58?'mi':'lo');
+
+  // Streak row
+  document.getElementById('sRow').innerHTML=results.slice(0,12).map(r=>{
+    const p=pc(r.color); const cls=p.v?'v':p.c==='green'?'g':'r';
+    return`<div class="sd ${cls}">${r.number}</div>`;
+  }).join('');
+
+  // Freq grid
+  const f8=algos[7]?.f||Array(10).fill(0);
+  const maxF=Math.max(...f8,1);
+  document.getElementById('fGrid').innerHTML=Array.from({length:10},(_,d)=>{
+    const fv=f8[d]||0; const pct=Math.round((fv/maxF)*100);
+    const p=nc(d); const clr=p.v?'#c084fc':p.c==='green'?'#22c55e':'#ef4444';
+    return`<div class="fi"><div class="fn" style="color:${clr}">${d}</div><div class="fb"><div class="fbi" style="height:${Math.max(3,pct)}%;background:${clr}20;border-bottom:2px solid ${clr}"></div></div><div class="fc">×${fv}</div></div>`;
+  }).join('');
+};
+
+// ══════════════════════════════════════════════════
+//  POLL
+// ══════════════════════════════════════════════════
+const poll=async()=>{
+  if(S.fetching)return;
+  S.fetching=true;
+  const base=S.tab==='30'?CFG.API30:CFG.API1;
+  const res=await doFetch(base,S.px[S.tab]);
+  S.fetching=false;
+  if(res?.data?.length){
+    res.data.sort((a,b)=>b.period.localeCompare(a.period));
+    S.data[S.tab]=res.data; S.ready[S.tab]=true; S.px[S.tab]=res.idx;
+    setApi(true,`${res.data.length} RECORDS`,res.data[0].period);
+    document.getElementById('ut').textContent=now();
+    document.getElementById('em').style.display='none';
+    if(!S.isGen){const pred=MEGA.predict(res.data);updateUI(res.data,pred);}
+  }else{setApi(false,'FETCH FAILED');}
+  S.timer=setTimeout(poll,S.tab==='30'?8000:15000);
+};
+
+// ══════════════════════════════════════════════════
+//  GENERATE
+// ══════════════════════════════════════════════════
+const onGen=async()=>{
+  if(S.isGen)return;
+  if(!S.keyOk){S.pendGen=true;oKey();return;}
+  if(!canGen())return;
+  S.isGen=true; setBtn(true); showScan();
+  document.getElementById('wBtn').disabled=true;
+  document.getElementById('lBtn').disabled=true;
+  let hist=S.data[S.tab];
+  if(!S.ready[S.tab]||!hist.length){
+    const res=await doFetch(S.tab==='30'?CFG.API30:CFG.API1,S.px[S.tab]);
+    if(!res?.data?.length){showErr('⚠ API FAILED. TRY AGAIN.');setBtn(false);showIdle();S.isGen=false;return;}
+    res.data.sort((a,b)=>b.period.localeCompare(a.period));
+    S.data[S.tab]=res.data;S.ready[S.tab]=true;S.px[S.tab]=res.idx;hist=res.data;
+  }
+  await new Promise(r=>setTimeout(r,850+Math.random()*450));
+  const pred=MEGA.predict(hist);
+  const lp=hist[0]?.period||'0';
+  const nxt=(BigInt(lp)+1n).toString();
+  showPred(pred.num,nxt);
+  updateUI(hist,pred);
+  setBtn(false);S.isGen=false;S.cnt++;
+  document.getElementById('wBtn').disabled=false;
+  document.getElementById('lBtn').disabled=false;
+  addHist(pred.num,nxt,'pending');
+  if(S.cnt===5&&!S.j1)document.getElementById('popJ1').classList.remove('h');
+  else if(S.cnt===10&&!S.j2)document.getElementById('popJ2').classList.remove('h');
+};
+
+// ══════════════════════════════════════════════════
+//  HISTORY
+// ══════════════════════════════════════════════════
+const addHist=(num,period,result)=>{
+  S.hist=S.hist.filter(h=>!(h.period===period&&h.result==='pending'));
+  S.hist.unshift({num,period,result,time:now(),tab:S.tab});
+  if(S.hist.length>60)S.hist.pop();
+  renHist();
+};
+const recRes=result=>{
+  const idx=S.hist.findIndex(h=>h.result==='pending');
+  if(idx!==-1)S.hist[idx].result=result;
+  document.getElementById('wBtn').disabled=true;
+  document.getElementById('lBtn').disabled=true;
+  renHist();
+};
+const clrHist=()=>{if(!confirm('Clear all history?'))return;S.hist=[];renHist();};
+const renHist=()=>{
+  const wins=S.hist.filter(h=>h.result==='win').length;
+  const losses=S.hist.filter(h=>h.result==='loss').length;
+  const total=wins+losses;
+  document.getElementById('hW').textContent=wins;
+  document.getElementById('hL').textContent=losses;
+  document.getElementById('hT').textContent=total;
+  document.getElementById('hR').textContent=total>0?Math.round(wins/total*100)+'%':'—';
+  const list=document.getElementById('hList');
+  if(!S.hist.length){list.innerHTML='<div class="he">NO HISTORY YET</div>';return;}
+  list.innerHTML=S.hist.map(h=>{
+    const p=nc(h.num); const cls=p.v?'v':p.c==='green'?'g':'r';
+    const info=p.c.toUpperCase()+(p.v?'+V':'')+' · '+(h.num>=5?'BIG':'SMALL');
+    return`<div class="hi2"><div class="hn2 ${cls}">${h.num}</div><div style="flex:1"><div style="font-family:'Orbitron',sans-serif;font-size:8px;color:rgba(255,255,255,.55);letter-spacing:1px">${h.period}</div><div style="font-family:'Rajdhani',sans-serif;font-size:10px;color:rgba(148,163,184,.35)">${h.time}·${h.tab==='30'?'30S':'1M'}</div><div style="font-family:'Rajdhani',sans-serif;font-size:10px;color:rgba(148,163,184,.3)">${info}</div></div><span class="hb ${h.result}">${h.result==='win'?'✅WIN':h.result==='loss'?'❌LOSS':'⏳'}</span></div>`;
+  }).join('');
+};
+
+// ══════════════════════════════════════════════════
+//  BOOT
+// ══════════════════════════════════════════════════
+renHist();
+poll();
+</script>
+</body>
+</html>
